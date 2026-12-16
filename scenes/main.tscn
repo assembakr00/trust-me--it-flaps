@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d17bg6vjcd8wx"]
+
+[ext_resource type="Texture2D" uid="uid://cqdr0jr4o81vy" path="res://assets/Tileset.png" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://u01624srkf4v" path="res://scenes/player.tscn" id="1_o5qli"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sugp2"]
+texture = ExtResource("1_0wfyh")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_qhqgy"]
+sources/1 = SubResource("TileSetAtlasSource_sugp2")
+
+[node name="Main" type="Node2D" unique_id=2112184774]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=248497531]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=272933605]
+tile_set = SubResource("TileSet_qhqgy")
+
+[node name="player" parent="." unique_id=1009100717 instance=ExtResource("1_o5qli")]
+position = Vector2(0, 320)
