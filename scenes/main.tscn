@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://cqdr0jr4o81vy" path="res://assets/Tileset.png" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://u01624srkf4v" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://cqboadlw166ii" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="FontFile" uid="uid://xm27mbn87v28" path="res://assets/ThaleahFat/ThaleahFat.ttf" id="4_jyhfs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rglt0"]
 size = Vector2(3000, 64)
@@ -19,6 +21,7 @@ texture_region_size = Vector2i(64, 64)
 sources/1 = SubResource("TileSetAtlasSource_sugp2")
 
 [node name="Main" type="Node2D" unique_id=2112184774]
+script = ExtResource("1_sugp2")
 
 [node name="Borders" type="StaticBody2D" parent="." unique_id=684182077]
 
@@ -44,15 +47,23 @@ position = Vector2(0, 320)
 [node name="UI" type="CanvasLayer" parent="." unique_id=1351329640]
 
 [node name="ScoreLabel" type="Label" parent="UI" unique_id=1689366322]
-offset_right = 40.0
-offset_bottom = 23.0
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 55.0
+offset_bottom = 122.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_jyhfs")
 theme_override_font_sizes/font_size = 48
 text = "0"
 horizontal_alignment = 1
 
 [node name="MessageLabel" type="Label" parent="UI" unique_id=1286135083]
-offset_right = 40.0
-offset_bottom = 23.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_jyhfs")
 theme_override_font_sizes/font_size = 32
 text = "press space to jump!"
 horizontal_alignment = 1
