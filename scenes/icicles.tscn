@@ -19,19 +19,18 @@ position = Vector2(0, -310)
 scale = Vector2(4, 4)
 texture = ExtResource("1_b3tem")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TopIcicle/Sprite2D" unique_id=1934618247]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopIcicle" unique_id=1934618247]
 shape = SubResource("RectangleShape2D_rglt0")
 
 [node name="BottomIcicle" type="StaticBody2D" parent="." unique_id=272056081]
-position = Vector2(0, -310)
+position = Vector2(0, 310)
 
 [node name="Sprite2D" type="Sprite2D" parent="BottomIcicle" unique_id=73360759]
-position = Vector2(0, 310)
 scale = Vector2(4, 4)
 texture = ExtResource("1_b3tem")
 flip_v = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomIcicle/Sprite2D" unique_id=1721432028]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomIcicle" unique_id=1721432028]
 shape = SubResource("RectangleShape2D_rglt0")
 
 [node name="ScoreZone" type="Area2D" parent="." unique_id=262829561]

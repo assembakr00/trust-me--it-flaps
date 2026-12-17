@@ -3,8 +3,13 @@
 [ext_resource type="Script" uid="uid://s8xhdewh5fjr" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://b8lv2v8bnrmn0" path="res://assets/Birdey.png" id="2_g2els"]
 
-[node name="player" type="CharacterBody2D" unique_id=1009100717]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tb6ns"]
+size = Vector2(67, 67)
+
+[node name="Player" type="CharacterBody2D" unique_id=1009100717]
 motion_mode = 1
+collision_layer = 1
+collision_mask = 1
 script = ExtResource("1_3vyb7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1662776238]
@@ -12,9 +17,13 @@ scale = Vector2(4, 4)
 texture = ExtResource("2_g2els")
 hframes = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D" unique_id=1619995519]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1619995519]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_tb6ns")
+disabled = false
 
 [node name="Camera2D" type="Camera2D" parent="Sprite2D" unique_id=71829400]
 offset = Vector2(300, 0)
 limit_top = 0
 limit_bottom = 640
+limit_smoothed = true

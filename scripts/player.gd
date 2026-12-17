@@ -17,6 +17,8 @@ func _physics_process(delta: float) -> void:
         return
 
     if Input.is_action_just_pressed("jump"):
+        if not BgMusic.playing:
+            BgMusic.play()
         velocity.y = FLAP_STRENGTH
         started = true
         $Sprite2D.frame = ($Sprite2D.frame + 1) % $Sprite2D.hframes
@@ -35,4 +37,5 @@ func _physics_process(delta: float) -> void:
 
 func die() -> void:
     alive = false
+    velocity = Vector2.ZERO
     died.emit()
